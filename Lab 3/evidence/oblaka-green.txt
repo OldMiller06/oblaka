@@ -1,0 +1,33 @@
+https://github.com/OldMiller06/oblaka/actions/runs/50676905214
+Commit 21dbd6ff8410cdf1c95ce243abf9e4d92890f83f
+Result success
+
+success Set up job
+success Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+success Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+success Install locked dependencies and lint
+success Test
+success Run docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f
+success Build lab 2 image
+success Trivy HIGH and CRITICAL
+success Publish to GHCR
+success Deploy Compose project on runner
+success Curl deployed service
+success Post Build lab 2 image
+success Post Run docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f
+success Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+success Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+success Complete job
+
+2026-12-20T20:38:00.2479446Z         "Cache export": true,
+2026-12-20T20:38:00.6608174Z         "Cache export": true,
+2026-12-20T20:38:04.9392037Z #17 exporting to GitHub Actions Cache
+2026-12-20T20:38:04.9614138Z #17 sending cache export
+2026-12-20T20:38:09.4069176Z #17 sending cache export 4.4s done
+2026-12-20T20:38:25.0385446Z HIGH=3
+2026-12-20T20:38:25.0393595Z CRITICAL=0
+2026-12-20T20:38:27.8160140Z 21dbd6ff8410cdf1c95ce243abf9e4d92890f83f: digest: sha256:9fb6d98c6cb22ff2a49550a29dfadbeb6e79f80f9e7d64850e9e995baed3fe4e size: 1999
+2026-12-20T20:38:36.9683103Z HTTP/1.1 200 OK
+2026-12-20T20:38:36.9832045Z {"status":"ok","instance":"lab3"}HTTP/1.1 200 OK
+2026-12-20T20:38:37.0435512Z {"instance":"lab3","notes":[]}
+2026-12-20T20:38:38.8260757Z Cache saved with the key: node-cache-Linux-x64-npm-cb95f032b8e2474479d8210b4e1aba79c6ca0364b4face339e351e83a47dae13

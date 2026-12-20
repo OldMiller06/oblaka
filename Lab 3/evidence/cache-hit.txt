@@ -1,0 +1,38 @@
+https://github.com/OldMiller06/oblaka/actions/runs/50677080806
+Commit 21dbd6ff8410cdf1c95ce243abf9e4d92890f83f
+Result success
+
+success Set up job
+success Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+success Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+success Install locked dependencies and lint
+success Test
+success Run docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f
+success Build lab 2 image
+success Trivy HIGH and CRITICAL
+success Publish to GHCR
+success Deploy Compose project on runner
+success Curl deployed service
+success Post Build lab 2 image
+success Post Run docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f
+success Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+success Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+success Complete job
+
+2026-12-20T20:39:34.0501238Z Cache hit for: node-cache-Linux-x64-npm-cb95f032b8e2474479d8210b4e1aba79c6ca0364b4face339e351e83a47dae13
+2026-12-20T20:39:34.2987899Z Cache restored successfully
+2026-12-20T20:39:34.2991254Z Cache restored from key: node-cache-Linux-x64-npm-cb95f032b8e2474479d8210b4e1aba79c6ca0364b4face339e351e83a47dae13
+2026-12-20T20:39:53.6367560Z #6 importing cache manifest from gha:7491997519301993864
+2026-12-20T20:39:53.6370000Z #8 CACHED
+2026-12-20T20:39:53.6371447Z #9 CACHED
+2026-12-20T20:39:53.6372098Z #10 CACHED
+2026-12-20T20:39:53.6372798Z #11 CACHED
+2026-12-20T20:39:53.6373617Z #12 CACHED
+2026-12-20T20:39:53.6374387Z #13 CACHED
+2026-12-20T20:39:53.6375241Z #14 CACHED
+2026-12-20T20:40:12.9323292Z HIGH=3
+2026-12-20T20:40:12.9329577Z CRITICAL=0
+2026-12-20T20:40:23.1830262Z HTTP/1.1 200 OK
+2026-12-20T20:40:23.1977689Z {"status":"ok","instance":"lab3"}HTTP/1.1 200 OK
+2026-12-20T20:40:23.2521915Z {"instance":"lab3","notes":[]}
+2026-12-20T20:40:24.7160514Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-cb95f032b8e2474479d8210b4e1aba79c6ca0364b4face339e351e83a47dae13, not saving cache.

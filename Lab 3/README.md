@@ -51,5 +51,22 @@ GET /api/notes  {"instance":"lab3","notes":[]}
 
 ## Перенос в oblaka
 
-В evidence сохранены результаты прогонов исходного репозитория. Ссылки на прогоны ведут в него. В oblaka основной workflow собирает сервис из Lab 0 по [Dockerfile релиза](Dockerfile.release) и использует образ ghcr.io/oldmiller06/oblaka. Workflow oblaka запускается на ubuntu-latest в GitHub Actions. Compose и curl проверяют сервис в изолированной временной среде GitHub; после завершения задания эта среда удаляется. Результаты реального локального деплоя из исходного приватного репозитория сохранены выше.
+В evidence сохранены результаты прогонов исходного репозитория. Ссылки на прогоны ведут в него. В oblaka основной workflow собирает сервис из Lab 0 по [Dockerfile релиза](Dockerfile.release) и использует образ ghcr.io/oldmiller06/oblaka-cloudnotes. Workflow oblaka запускается на ubuntu-latest в GitHub Actions. Compose и curl проверяют сервис в изолированной временной среде GitHub; после завершения задания эта среда удаляется. Результаты реального локального деплоя из исходного приватного репозитория сохранены выше.
 
+
+
+## Исправление CI/CD в публичном oblaka
+
+Первый прогон на GitHub-hosted runner прошёл тесты, сборку и Trivy, но публикация завершилась ошибкой GHCR denied. Для исправления создано новое имя пакета oblaka-cloudnotes, образ получает OCI-метку org.opencontainers.image.source со ссылкой на oblaka. Рабочий процесс использует автоматический GITHUB_TOKEN с packages: write.
+
+Кеш зависимостей между прогонами реализован через setup-node с cache: npm и ключом по Lab 0/package-lock.json. Docker Buildx восстанавливает и сохраняет кеш слоёв в GitHub Actions Cache (type=gha, scope=cloudnotes, mode=max). Версии экшенов закреплены по SHA.
+
+[Первый успешный прогон в oblaka](https://github.com/OldMiller06/oblaka/actions/runs/50676905214) завершился success на всех шагах, включая публикацию образа, Compose и curl. [Протокол](evidence/oblaka-green.txt).
+
+Скан в новом репозитории обнаружил 3 HIGH и 0 CRITICAL. Это отдельный результат от старого прогона, когда Trivy обнаружил 0 HIGH и 0 CRITICAL. База CVE обновляется, поэтому числа могут меняться. Порог блокировки CRITICAL сохраняется.
+
+В GHCR опубликован ghcr.io/oldmiller06/oblaka-cloudnotes:21dbd6ff8410cdf1c95ce243abf9e4d92890f83f с digest sha256:9fb6d98c6cb22ff2a49550a29dfadbeb6e79f80f9e7d64850e9e995baed3fe4e. После деплоя /health и /api/notes вернули HTTP 200 и JSON. Стенд этого прогона работал внутри временного GitHub-hosted runner.
+
+### Проверка восстановления кеша
+
+[Повторный ручной прогон](https://github.com/OldMiller06/oblaka/actions/runs/50677080806) завершился success. В логе setup-node зафиксированы Cache hit и Cache restored successfully. Buildx импортировал кеш из gha, семь слоёв получили статус CACHED. Trivy вновь вернул 3 HIGH и 0 CRITICAL. Публикация, деплой и оба curl с HTTP 200 прошли повторно. [Протокол повторного прогона](evidence/cache-hit.txt).
