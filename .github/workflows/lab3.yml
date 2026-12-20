@@ -34,8 +34,17 @@ jobs:
       - name: Test
         working-directory: 'Lab 0'
         run: npm test
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f
       - name: Build lab 2 image
-        run: docker build -f "Lab 3/Dockerfile.release" -t $env:IMAGE "Lab 0"
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8
+        with:
+          context: 'Lab 0'
+          file: 'Lab 3/Dockerfile.release'
+          load: true
+          tags: ${{ env.IMAGE }}
+          labels: org.opencontainers.image.source=https://github.com/OldMiller06/oblaka
+          cache-from: type=gha,scope=cloudnotes
+          cache-to: type=gha,scope=cloudnotes,mode=max
       - name: Trivy HIGH and CRITICAL
         run: |
           & './Lab 3/scan.ps1'
@@ -60,6 +69,7 @@ jobs:
           curl --noproxy '*' -fsS -i --retry 8 --retry-all-errors http://127.0.0.1:18081/health
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           curl --noproxy '*' -fsS -i http://127.0.0.1:18081/api/notes
+
 
 
 
