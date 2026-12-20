@@ -1,0 +1,18 @@
+nginx: the configuration file C:\Users\dedal\AppData\Local\Temp\cloudnotes-nginx-lab1\nginx-1.28.3/conf/lab.conf syntax is ok
+nginx: configuration file C:\Users\dedal\AppData\Local\Temp\cloudnotes-nginx-lab1\nginx-1.28.3/conf/lab.conf test is successful
+notes service backend-1 listening on 3101
+notes service backend-2 listening on 3102
+HTTP/1.1 301 Moved Permanently
+Server: nginx/1.28.3
+Date: Wed, 16 Dec 2026 18:38:24 GMT
+Content-Type: text/html
+Content-Length: 169
+Connection: keep-alive
+Location: https://notes.local/
+GET /api/notes: backend-1, backend-2
+Static page and /docs OK; custom 404 OK; /admin 401, authenticated 200; second.local isolated; unknown Host 404
+Rate limit: 200 200 200 200 200 200 429 200 429 429 429 200 429 429 429 200 429 429 429 200 429 429 429 200 429
+3101 offline; HTTPS /api/notes: 200 backend-2
+3101 offline; HTTPS /api/notes: 200 backend-2
+3101 offline; HTTPS /api/notes: 200 backend-2
+HTTPS /: 200 after backend-1 stopped
