@@ -1,0 +1,55 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.bad
+#1 transferring dockerfile: 131B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22
+#2 DONE 0.9s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 109B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/node:22@sha256:a9d1a8d55c021ed343f07bf360b214da01a663c00e1ea1ab925e64b296611a31
+#4 resolve docker.io/library/node:22@sha256:a9d1a8d55c021ed343f07bf360b214da01a663c00e1ea1ab925e64b296611a31 0.0s done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 5.50kB 0.0s done
+#5 DONE 0.0s
+
+#6 [2/4] WORKDIR /app
+#6 CACHED
+
+#7 [3/4] COPY . .
+#7 DONE 0.5s
+
+#8 [4/4] RUN npm install
+#8 2.499 npm warn deprecated supertest@7.0.0: Please upgrade to supertest v7.1.3+, see release notes at https://github.com/forwardemail/supertest/releases/tag/v7.1.3 - maintenance is supported by Forward Email @ https://forwardemail.net
+#8 3.190 npm warn deprecated superagent@9.0.2: Please upgrade to superagent v10.2.2+, see release notes at https://github.com/forwardemail/superagent/releases/tag/v10.2.2 - maintenance is supported by Forward Email @ https://forwardemail.net
+#8 3.346 
+#8 3.346 added 107 packages, and audited 108 packages in 3s
+#8 3.346 
+#8 3.346 21 packages are looking for funding
+#8 3.346   run `npm fund` for details
+#8 3.348 
+#8 3.348 found 0 vulnerabilities
+#8 3.351 npm notice
+#8 3.351 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#8 3.351 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#8 3.351 npm notice To update run: npm install -g npm@12.2.3
+#8 3.351 npm notice
+#8 DONE 3.4s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 0.5s done
+#9 exporting manifest sha256:865603dfb3db09538f6adcb8356f5db2faf9ee4b89a3a8ccb4e757ff4d0654d3 0.0s done
+#9 exporting config sha256:f3e42e57d3e2f8b24dfb2e42a57ec57a03b8832a9e2a175c2e8440913c5e428d 0.0s done
+#9 exporting attestation manifest sha256:282b392725e2e768866dcaef440c4e3897d9d830632e625c91346b690ea9f64c 0.0s done
+#9 exporting manifest list sha256:8d5a13aff3773f9a353bb11682eff8b0636254f88dbb19d48e650dfd16c023bb 0.0s done
+#9 naming to docker.io/library/cloudnotes-lab2:bench-bad done
+#9 unpacking to docker.io/library/cloudnotes-lab2:bench-bad
+#9 unpacking to docker.io/library/cloudnotes-lab2:bench-bad 0.3s done
+#9 DONE 0.9s

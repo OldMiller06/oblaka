@@ -1,0 +1,37 @@
+name: cloudnotes-lab2
+services:
+  frontend:
+    image: nginx:1.28.3-alpine
+    ports:
+      - "127.0.0.1:18080:80"
+    volumes:
+      - ../Lab 0/public:/usr/share/nginx/html:ro
+      - ./frontend.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [web]
+    depends_on: [backend]
+  backend:
+    image: cloudnotes-lab2:good
+    build:
+      context: ../Lab 0
+      dockerfile: ../Lab 2/Dockerfile.good
+    environment:
+      DB_HOST: db
+      DB_PASSWORD: ${DB_PASSWORD:?Set a lab database password}
+    networks: [web, data]
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: cloudnotes
+      POSTGRES_USER: cloudnotes
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set a lab database password}
+    volumes:
+      - notes:/var/lib/postgresql/data
+      - ../Lab 0/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks: [data]
+networks:
+  web:
+  data:
+    internal: true
+volumes:
+  notes:
+

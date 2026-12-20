@@ -1,0 +1,8 @@
+node_modules
+.git
+**/.env*
+.env*
+*.png
+lab1-nginx
+lab2-docker
+*.log

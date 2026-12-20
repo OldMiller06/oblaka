@@ -1,0 +1,38 @@
+ Container cloudnotes-lab2-db-1 Running 
+ Container cloudnotes-lab2-frontend-1 Running 
+ Container cloudnotes-lab2-backend-1 Running 
+ Container cloudnotes-lab2-frontend-1 Waiting 
+ Container cloudnotes-lab2-backend-1 Waiting 
+ Container cloudnotes-lab2-db-1 Waiting 
+ Container cloudnotes-lab2-frontend-1 Healthy 
+ Container cloudnotes-lab2-backend-1 Healthy 
+ Container cloudnotes-lab2-db-1 Healthy 
+NAME                         IMAGE                  COMMAND                  SERVICE    CREATED              STATUS                   PORTS
+cloudnotes-lab2-backend-1    cloudnotes-lab2:good   "docker-entrypoint.s…"   backend    About a minute ago   Up 8 seconds (healthy)   3000/tcp
+cloudnotes-lab2-db-1         postgres:17-alpine     "docker-entrypoint.s…"   db         38 seconds ago       Up 37 seconds            5432/tcp
+cloudnotes-lab2-frontend-1   nginx:1.28.3-alpine    "/docker-entrypoint.…"   frontend   About a minute ago   Up 1 second              127.0.0.1:18080->80/tcp
+Backend user: app
+Saved id=2 content=Volume check 2522f565-8a71-4ff7-b46e-6da35e73f012
+ Container cloudnotes-lab2-db-1 Stopping 
+ Container cloudnotes-lab2-db-1 Stopped 
+ Container cloudnotes-lab2-db-1 Removing 
+ Container cloudnotes-lab2-db-1 Removed 
+Going to remove cloudnotes-lab2-db-1
+ Container cloudnotes-lab2-db-1 Creating 
+ Container cloudnotes-lab2-db-1 Created 
+ Container cloudnotes-lab2-db-1 Starting 
+ Container cloudnotes-lab2-db-1 Started 
+ Container cloudnotes-lab2-backend-1 Starting 
+ Container cloudnotes-lab2-backend-1 Started 
+ Container cloudnotes-lab2-frontend-1 Restarting 
+ Container cloudnotes-lab2-frontend-1 Started 
+DB container: 7998eba2ac4b22159a82750b08166515edb5208b2f5aa2a62835cb60c262ba4a -> 478cbc816948e265cece4563e45a59dd572b902df87dab5f3043abb3ad20161f
+Read after recreation: id=2 content=Volume check 2522f565-8a71-4ff7-b46e-6da35e73f012
+connected
+nc: bad address 'db'
+frontend -> db:5432 blocked (exit 1)
+frontend -> 172.18.0.2:5432 blocked (exit 1)
+NAME                         IMAGE                  COMMAND                  SERVICE    CREATED              STATUS                   PORTS
+cloudnotes-lab2-backend-1    cloudnotes-lab2:good   "docker-entrypoint.s…"   backend    About a minute ago   Up 9 seconds (healthy)   3000/tcp
+cloudnotes-lab2-db-1         postgres:17-alpine     "docker-entrypoint.s…"   db         10 seconds ago       Up 9 seconds             5432/tcp
+cloudnotes-lab2-frontend-1   nginx:1.28.3-alpine    "/docker-entrypoint.…"   frontend   About a minute ago   Up 6 seconds             127.0.0.1:18080->80/tcp

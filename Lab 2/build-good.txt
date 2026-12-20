@@ -1,0 +1,51 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.good
+#1 transferring dockerfile: 694B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22.12.0-alpine3.21
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 109B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 233B done
+#4 DONE 0.0s
+
+#5 [deps 1/4] FROM docker.io/library/node:22.12.0-alpine3.21@sha256:51eff88af6dff26f59316b6e356188ffa2c422bd3c3b76f2556a2e7e89d080bd
+#5 resolve docker.io/library/node:22.12.0-alpine3.21@sha256:51eff88af6dff26f59316b6e356188ffa2c422bd3c3b76f2556a2e7e89d080bd 0.0s done
+#5 DONE 0.0s
+
+#6 [deps 2/4] WORKDIR /app
+#6 CACHED
+
+#7 [deps 3/4] COPY package.json package-lock.json ./
+#7 CACHED
+
+#8 [runtime 3/6] RUN addgroup -S app && adduser -S -G app app
+#8 CACHED
+
+#9 [deps 4/4] RUN npm ci --omit=dev --no-audit --no-fund
+#9 CACHED
+
+#10 [runtime 4/6] COPY --from=deps --chown=app:app /app/node_modules ./node_modules
+#10 CACHED
+
+#11 [runtime 5/6] COPY --chown=app:app package.json server.js ./
+#11 DONE 0.1s
+
+#12 [runtime 6/6] COPY --chown=app:app public ./public
+#12 DONE 0.1s
+
+#13 exporting to image
+#13 exporting layers 0.1s done
+#13 exporting manifest sha256:da8f173f012d9a3c3216ff722256badaff77df93c1a9689f77bcc21f0690f63f 0.0s done
+#13 exporting config sha256:ce055b21bef050bcbbd36b3b0a51ff4ae56c5f5d186f7d7e0a905d0e28a4c871 0.0s done
+#13 exporting attestation manifest sha256:a625d119533b7c77edec98b794a5e13b15aa3aa3e4d77a818dfcbde18e20f394 0.0s done
+#13 exporting manifest list sha256:3960938070ffab43654ed8d96045b4f5f974c35e8bb43ac2d3188d45fcbebfa3 0.0s done
+#13 naming to docker.io/library/cloudnotes-lab2:bench-good done
+#13 unpacking to docker.io/library/cloudnotes-lab2:bench-good 0.0s done
+#13 DONE 0.3s

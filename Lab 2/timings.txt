@@ -1,0 +1,4 @@
+bad rebuild seconds: 7,307
+good rebuild seconds: 1,650
+cloudnotes-lab2:bad 1644732310 bytes
+cloudnotes-lab2:good 230113474 bytes
