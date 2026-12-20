@@ -1,0 +1,58 @@
+name: Cloud Notes delivery
+on:
+  push:
+    branches: [main, lab3-demo]
+    paths-ignore: ['**/*.md', 'Lab 3/evidence/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  delivery:
+    runs-on: [self-hosted, cloudnotes-local]
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      IMAGE: ghcr.io/oldmiller06/oblaka:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install locked dependencies and lint
+        run: |
+          Set-Location 'Lab 0'
+          npm ci --prefer-offline --no-audit
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm run lint
+      - name: Test
+        working-directory: 'Lab 0'
+        run: npm test
+      - name: Build lab 2 image
+        run: docker build -f "Lab 3/Dockerfile.release" -t $env:IMAGE "Lab 0"
+      - name: Trivy HIGH and CRITICAL
+        run: |
+          & './Lab 3/scan.ps1'
+      - name: Publish to GHCR
+        if: github.ref == 'refs/heads/main'
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $cfg = Join-Path $env:RUNNER_TEMP ("registry-" + $env:GITHUB_RUN_ID)
+          try {
+            $env:GHCR_TOKEN | docker --config $cfg login ghcr.io -u $env:GITHUB_ACTOR --password-stdin
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            docker --config $cfg push $env:IMAGE
+          } finally { Remove-Item -LiteralPath (Join-Path $cfg 'config.json') -Force -ErrorAction SilentlyContinue }
+      - name: Deploy local Compose project
+        if: github.ref == 'refs/heads/main'
+        run: |
+          & './Lab 3/deploy.ps1'
+      - name: Curl deployed service
+        if: github.ref == 'refs/heads/main'
+        run: |
+          curl.exe --noproxy '*' -fsS -i --retry 8 --retry-all-errors http://127.0.0.1:18081/health
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          curl.exe --noproxy '*' -fsS -i http://127.0.0.1:18081/api/notes
+

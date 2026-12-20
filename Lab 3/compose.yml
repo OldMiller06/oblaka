@@ -1,0 +1,20 @@
+name: cloudnotes-lab3
+services:
+  backend:
+    image: ${IMAGE:?commit-tagged backend required}
+    ports: ["127.0.0.1:18081:3000"]
+    environment:
+      DB_HOST: db
+      DB_PASSWORD: ${DB_PASSWORD}
+      INSTANCE_ID: lab3
+  db:
+    image: postgres:17-alpine@sha256:af0fdbc877fc571fd90e131fc083cd84b6ab35e2123a34192592c016cffb8428
+    environment:
+      POSTGRES_DB: cloudnotes
+      POSTGRES_USER: cloudnotes
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - notes:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+volumes:
+  notes: {}

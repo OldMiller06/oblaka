@@ -1,0 +1,12 @@
+name: Naive build
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --no-cache -f "Lab 2/Dockerfile.bad" -t cloudnotes:latest "Lab 0"
+      - run: docker image inspect cloudnotes:latest --format '{{.Size}}'
+
