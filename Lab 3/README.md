@@ -51,4 +51,5 @@ GET /api/notes  {"instance":"lab3","notes":[]}
 
 ## Перенос в oblaka
 
-В evidence сохранены результаты прогонов исходного репозитория. Ссылки на прогоны ведут в него. В oblaka основной workflow собирает сервис из Lab 0 по [Dockerfile релиза](Dockerfile.release) и использует образ ghcr.io/oldmiller06/oblaka. Для выполнения требуется runner этого репозитория с меткой cloudnotes-local.
+В evidence сохранены результаты прогонов исходного репозитория. Ссылки на прогоны ведут в него. В oblaka основной workflow собирает сервис из Lab 0 по [Dockerfile релиза](Dockerfile.release) и использует образ ghcr.io/oldmiller06/oblaka. Workflow oblaka запускается на ubuntu-latest в GitHub Actions. Compose и curl проверяют сервис в изолированной временной среде GitHub; после завершения задания эта среда удаляется. Результаты реального локального деплоя из исходного приватного репозитория сохранены выше.
+

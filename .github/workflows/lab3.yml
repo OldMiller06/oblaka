@@ -9,7 +9,7 @@ permissions:
   packages: write
 jobs:
   delivery:
-    runs-on: [self-hosted, cloudnotes-local]
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:
       run:
@@ -45,14 +45,15 @@ jobs:
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
             docker --config $cfg push $env:IMAGE
           } finally { Remove-Item -LiteralPath (Join-Path $cfg 'config.json') -Force -ErrorAction SilentlyContinue }
-      - name: Deploy local Compose project
+      - name: Deploy Compose project on runner
         if: github.ref == 'refs/heads/main'
         run: |
           & './Lab 3/deploy.ps1'
       - name: Curl deployed service
         if: github.ref == 'refs/heads/main'
         run: |
-          curl.exe --noproxy '*' -fsS -i --retry 8 --retry-all-errors http://127.0.0.1:18081/health
+          curl --noproxy '*' -fsS -i --retry 8 --retry-all-errors http://127.0.0.1:18081/health
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          curl.exe --noproxy '*' -fsS -i http://127.0.0.1:18081/api/notes
+          curl --noproxy '*' -fsS -i http://127.0.0.1:18081/api/notes
+
 
